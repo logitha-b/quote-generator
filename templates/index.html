@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUOTE GENEARTOR</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+</head>
+<body>
+    <h1>QUOTE GENEARTOR</h1>
+    <form action="{{url_for('generate_quote')}}" method="post" class="input-generate">
+        <button>Generate</button>
+    </form>
+    <h2>Quotes</h2>
+    <div class="container">
+        {% for quote in quotes %}
+        <div class="card">
+            <p>{{quote.content}}</p>
+            <h3>{{quote.author}}</h3>
+        
+        <form action="{{url_for('delete_quote',quote_id=quote.id)}}" method="post" class="input-delete">
+            <button>Delete Quote</button>
+        </form>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

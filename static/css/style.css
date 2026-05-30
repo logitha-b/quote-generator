@@ -1,0 +1,165 @@
+/* static/css/style.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4ecf7 100%);
+  min-height: 100vh;
+  padding: 40px 20px;
+  color: #2c3e50;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #1a2a44;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+h2 {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #34495e;
+  margin: 40px 0 25px;
+  font-weight: 600;
+  position: relative;
+}
+
+h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #3498db;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.input-generate {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.input-generate button {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  color: #fff;
+  border: none;
+  padding: 14px 40px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 50px;
+  cursor: pointer;
+  text-transform: uppercase;
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+  transition: all 0.3s ease;
+}
+
+.input-generate button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.45);
+}
+
+.input-generate button:active {
+  transform: translateY(0);
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '"';
+  position: absolute;
+  top: -20px;
+  left: 15px;
+  font-size: 6rem;
+  color: rgba(52, 152, 219, 0.1);
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #2c3e50;
+  font-style: italic;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.card h3 {
+  font-size: 0.95rem;
+  color: #3498db;
+  font-weight: 600;
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.card h3::before {
+  content: '— ';
+}
+
+.input-delete {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.input-delete button {
+  background: transparent;
+  color: #e74c3c;
+  border: 1.5px solid #e74c3c;
+  padding: 8px 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: 30px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.input-delete button:hover {
+  background: #e74c3c;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.8rem; }
+  body { padding: 20px 15px; }
+  .container { grid-template-columns: 1fr; }
+}
